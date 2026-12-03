@@ -316,14 +316,14 @@ export default function CardioSensePortal() {
       {activeSection === 'overview' && (
         <section>
           <div className="canvas-card tint-sage">
-            <span className="section-label">Primary Research Focus · India CVD Epidemiology</span>
+            <span className="section-label">UCI Cleveland Benchmark · Clinical Epidemiology</span>
             <h2 className="card-title">Explainable Machine Learning for Cardiovascular Risk Stratification</h2>
             <p className="card-desc">
-              CardioSense investigates machine learning methodologies for cardiovascular disease detection with primary emphasis on 
-              <strong> South Asian and Indian clinical cohorts</strong>. South Asians experience coronary artery disease (CAD) 5–10 years earlier 
-              than Western populations, frequently presenting with severe multi-vessel lesions at younger ages (ICMR-INDIAB &amp; ICADD studies).
-              To model these distinct risk patterns without cross-cohort contamination, CardioSense implements an unmerged dual-dataset architecture:
-              a primary real-world <strong>Indian Hospital Cohort ($N=1,000$)</strong> and a historical <strong>UCI Cleveland Benchmark ($N=303$)</strong>.
+              CardioSense investigates explainable machine learning methodologies for cardiovascular disease detection anchored on the canonical{' '}
+              <strong>UCI Cleveland Heart Disease Cohort (N = 303)</strong> from the Cleveland Clinic Foundation (Janosi et al., 1988).
+              Using 13 validated clinical, exercise-ECG, fluoroscopy, and thallium scintigraphy predictors, CardioSense combines
+              leakage-safe <code>ColumnTransformer</code> preprocessing, Stratified 5-Fold Cross-Validation, and game-theoretic SHAP attribution
+              for transparent cardiovascular risk stratification.
             </p>
 
             <div style={{ display: 'flex', gap: '0.85rem', marginTop: '1.75rem', flexWrap: 'wrap' }}>
@@ -339,32 +339,32 @@ export default function CardioSensePortal() {
             </div>
           </div>
 
-          {/* Real Metrics Summary Cards for Primary Indian Cohort */}
+          {/* Real Metrics Summary Cards for UCI Cleveland Cohort */}
           <div className="metrics-grid">
             <div className="metric-tile">
-              <div className="metric-number">1,000</div>
-              <div className="metric-label">Indian Hospital Cohort</div>
-              <div className="metric-note">580 CVD Positive / 420 Negative</div>
+              <div className="metric-number">303</div>
+              <div className="metric-label">UCI Cleveland Cohort</div>
+              <div className="metric-note">139 CVD Positive / 164 Negative</div>
             </div>
             <div className="metric-tile">
-              <div className="metric-number">100.0%</div>
-              <div className="metric-label">XGBoost Test Sensitivity</div>
-              <div className="metric-note">116 of 116 Positive Cases (0 FN)</div>
+              <div className="metric-number">92.86%</div>
+              <div className="metric-label">Random Forest Sensitivity</div>
+              <div className="metric-note">26 of 28 Positive Cases (2 FN)</div>
             </div>
             <div className="metric-tile">
-              <div className="metric-number">99.50%</div>
+              <div className="metric-number">88.52%</div>
               <div className="metric-label">Held-out Test Accuracy</div>
-              <div className="metric-note">XGBoost Champion Model</div>
+              <div className="metric-note">Random Forest Champion Model</div>
             </div>
             <div className="metric-tile">
-              <div className="metric-number">0.9998</div>
+              <div className="metric-number">0.9502</div>
               <div className="metric-label">Champion Test ROC-AUC</div>
-              <div className="metric-note">CV ROC-AUC: 0.9960 ± 0.0040</div>
+              <div className="metric-note">CV ROC-AUC: 0.9038 ± 0.0238</div>
             </div>
             <div className="metric-tile">
-              <div className="metric-number">0</div>
+              <div className="metric-number">2</div>
               <div className="metric-label">False Negatives (FN)</div>
-              <div className="metric-note">Out of 200 Test Observations</div>
+              <div className="metric-note">Out of 61 Test Observations</div>
             </div>
             <div className="metric-tile">
               <div className="metric-number">25 / 25</div>
@@ -373,38 +373,37 @@ export default function CardioSensePortal() {
             </div>
           </div>
 
-          {/* Architecture & Dual Cohort Cards */}
+          {/* UCI Cleveland Pipeline Architecture Cards */}
           <div className="canvas-card">
-            <span className="section-label">Dual-Cohort Architecture</span>
+            <span className="section-label">UCI Cleveland Architecture</span>
             <h3 style={{ fontSize: '1.15rem', color: 'var(--ink-primary)', marginBottom: '0.75rem' }}>
-              Why Separate Pipelines? Respecting Clinical Schema Differences
+              Leakage-Safe 13-Predictor Clinical Pipeline
             </h3>
             <p style={{ fontSize: '0.88rem', color: 'var(--ink-secondary)', lineHeight: 1.6, marginBottom: '1.25rem' }}>
-              The Indian Hospital Cohort and UCI Cleveland Benchmark have incompatible clinical features: UCI relies on nuclear thallium scintigraphy (<code>thal</code>), 
-              which was not collected in the Indian hospital. Chest pain categories are also encoded differently (0–3 vs 1–4). Rather than forcing incompatible features 
-              together, CardioSense maintains independent, leakage-free pipelines for both cohorts.
+              The UCI Cleveland dataset is audited against its canonical schema and split using a Stratified 80/20 partition (N_train = 242, N_test = 61).
+              Missing values in fluoroscopy vessels (<code>ca</code>) and thallium scintigraphy (<code>thal</code>) are median-imputed strictly within
+              training folds, alongside one-hot categorical encoding and feature scaling inside a unified scikit-learn pipeline.
             </p>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem' }}>
-              <div style={{ background: 'var(--card-tint-sage)', padding: '1.25rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-soft)' }}>
+              <div style={{ background: 'var(--card-tint-blue)', padding: '1.25rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-soft)' }}>
                 <strong style={{ fontSize: '0.95rem', color: 'var(--action-forest)', display: 'block', marginBottom: '0.35rem' }}>
-                  🇮🇳 Indian Hospital Cohort (Primary)
+                  🏛️ UCI Cleveland Cohort (N = 303)
                 </strong>
                 <p style={{ fontSize: '0.8rem', color: 'var(--ink-secondary)', lineHeight: 1.5 }}>
-                  1,000 subjects from a multi-specialty hospital in India (Mendeley Data DOI: 10.17632/dzz48mvjht.1). 
-                  12 clinical predictors, younger mean age (49.2 yrs), elevated resting BP (151.7 mm Hg). 
-                  XGBoost champion achieves 100% sensitivity.
+                  303 subjects from the Cleveland Clinic Foundation (Janosi et al., 1988).
+                  13 clinical predictors including thallium scintigraphy (<code>thal</code>), major vessels colored (<code>ca</code>), and chest pain type (<code>cp</code> 1–4).
+                  Target prevalence is 45.87% (139 positive, 164 negative).
                 </p>
               </div>
 
-              <div style={{ background: 'var(--card-tint-blue)', padding: '1.25rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-soft)' }}>
+              <div style={{ background: 'var(--card-tint-sage)', padding: '1.25rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-soft)' }}>
                 <strong style={{ fontSize: '0.95rem', color: 'var(--action-forest)', display: 'block', marginBottom: '0.35rem' }}>
-                  🏛️ UCI Cleveland Benchmark (Baseline)
+                  🏆 Champion Pipeline: Random Forest
                 </strong>
                 <p style={{ fontSize: '0.8rem', color: 'var(--ink-secondary)', lineHeight: 1.5 }}>
-                  303 subjects from the Cleveland Clinic Foundation (1988). 
-                  13 clinical predictors including thallium scintigraphy. 
-                  Random Forest champion achieves 0.9038 CV ROC-AUC and 92.86% test recall.
+                  Selected via Stratified 5-Fold Cross-Validation (0.9038 ± 0.0238 CV ROC-AUC).
+                  Achieves 0.9502 test ROC-AUC, 92.86% test recall, and 88.52% test accuracy on the held-out 61-patient split (F1 = 0.8814).
                 </p>
               </div>
             </div>
